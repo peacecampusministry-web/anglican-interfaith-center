@@ -104,6 +104,18 @@
 .tally strong {font:normal 2.25rem/1 Georgia,serif;color:#73471d;font-variant-numeric:tabular-nums}
 .tally span+span {border-left:1px solid #ded2b9;padding-left:1.35rem}
 @media(max-width:540px){.reply .tally{gap:.6rem 1rem}.tally span+span{padding:0;border:0}.tally strong{font-size:1.7rem}}
+</style><style>
+.gathering .gathering-inner{grid-template-columns:35% minmax(0,1fr);gap:5%}
+.gathering .event-art{margin:0;min-width:0}
+.event-art .print{display:block;aspect-ratio:1;background-image:url('./gatherings-2027.jpg');background-size:202% 202%;background-repeat:no-repeat;border-radius:.65rem;box-shadow:0 9px 24px #0e291c20,inset 0 0 0 1px #35210e26}
+#coffee .print{background-position:left top}
+#marriage-family .print{background-position:right top}
+#spring-observances .print{background-position:left bottom}
+#pentecost .print{background-position:right bottom}
+.event-art .gathering-date{margin-top:1.4rem;padding:.65rem 0;display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:.85rem;letter-spacing:.12em}
+.event-art .gathering-date strong{font-size:2.75rem}
+@media(min-width:901px) and (min-height:630px){.gathering .event-art{position:sticky;top:2rem}}
+@media(max-width:900px){.gathering .gathering-inner{display:block}.gathering .event-art{max-width:25rem;margin:0 auto 1.6rem}.event-art .gathering-date{display:none}}
 </style></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -153,7 +165,7 @@
 
     <section class="gathering" id="coffee" aria-labelledby="coffee-title">
   <div class="wrap gathering-inner">
-    <div class="gathering-date" aria-hidden="true">January<strong>09</strong>2027</div>
+    <figure class="event-art"><div class="print" role="img" aria-label="Two steaming mugs of coffee by a sunlit chapel window and cross."></div><figcaption class="gathering-date" aria-hidden="true">January<strong>09</strong>2027</figcaption></figure>
     <div>
       <p class="gathering-time"><time datetime="2027-01-09T11:00:00-06:00">Saturday, January 9, 2027 &middot; 11:00 AM Central</time></p>
       <h2 id="coffee-title">Coffee With Christians</h2>
@@ -190,7 +202,7 @@
 </section>
 <section id="marriage-family" class="gathering" aria-labelledby="marriage-family-title">
   <div class="wrap gathering-inner">
-    <div class="gathering-date" aria-hidden="true">February<strong>06</strong>2027</div>
+    <figure class="event-art"><div class="print" role="img" aria-label="Two parents leaning close to their smiling daughter beneath olive branches."></div><figcaption class="gathering-date" aria-hidden="true">February<strong>06</strong>2027</figcaption></figure>
     <div><p class="gathering-time"><time datetime="2027-02-06T11:00:00-06:00">Saturday, February 6, 2027 · 11:00 AM Central</time></p>
       <h2 id="marriage-family-title">Marriage &amp; Family Across Faiths</h2>
       <p>Which traditions do we carry into marriage? How do we share them with our children? Join neighbors of different faiths for a conversation about family life.</p>
@@ -223,7 +235,7 @@
 </section>
 <section id="spring-observances" class="gathering" aria-labelledby="spring-observances-title">
   <div class="wrap gathering-inner">
-    <div class="gathering-date" aria-hidden="true">April<strong>03</strong>2027</div>
+    <figure class="event-art"><div class="print" role="img" aria-label="Magnolia blossoms above a church, a mosque and a temple at sunrise."></div><figcaption class="gathering-date" aria-hidden="true">April<strong>03</strong>2027</figcaption></figure>
     <div><p class="gathering-time"><time datetime="2027-04-03T11:00:00-05:00">Saturday, April 3, 2027 · 11:00 AM Central</time></p>
       <h2 id="spring-observances-title">World Religion Holidays: Spring Observances Forum</h2>
       <p>What makes a day sacred? Come hear how neighbors observe their spring holidays, from the foods they prepare to the prayers they share.</p>
@@ -256,7 +268,7 @@
 </section>
 <section id="pentecost" class="gathering" aria-labelledby="pentecost-title">
   <div class="wrap gathering-inner">
-    <div class="gathering-date" aria-hidden="true">May<strong>01</strong>2027</div>
+    <figure class="event-art"><div class="print" role="img" aria-label="A white dove and ribbons of flame above a diverse gathering at Pentecost."></div><figcaption class="gathering-date" aria-hidden="true">May<strong>01</strong>2027</figcaption></figure>
     <div><p class="gathering-time"><time datetime="2027-05-01T18:00:00-05:00">Saturday, May 1, 2027 · 6:00 PM Central</time></p>
       <h2 id="pentecost-title">International Gathering for Pentecost</h2><p class="gathering-theme">Who Is My Neighbor?</p>
       <p>At Pentecost, people from many nations heard the good news in their own languages. How can we welcome a neighbor whose language or customs differ from ours?</p>
