@@ -228,3 +228,24 @@ h3 { font-size: 2rem; }
 .participate-list li { padding:.35rem 0 .35rem .2rem; }
 .participate-list li::marker { color:var(--green); }
 .participate-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.25rem; }
+
+/* Spring gatherings */
+.gathering { background:var(--white); color:var(--green); border-bottom:1px solid var(--line); }
+#spring-observances.gathering { background:var(--green); color:var(--white); }
+#pentecost.gathering { background:#f6ead2; color:#542631; }
+.gathering-inner { display:grid; grid-template-columns:1fr 3fr; gap:5%; padding-block:clamp(2.5rem,6vw,5rem); align-items:start; }
+.gathering-date { text-align:center; text-transform:uppercase; letter-spacing:.14em; font-weight:600; border-block:1px solid #b89b65; padding:1rem 0; }
+.gathering-date strong { display:block; font:normal clamp(5rem,10vw,9rem)/1.1 "Instrument Serif",Georgia,serif; letter-spacing:0; }
+.gathering h2 { margin:0; font-size:clamp(2.2rem,4.6vw,4rem); color:inherit; }
+.gathering p { max-width:62ch; color:inherit; }
+.gathering-time { margin:0 0 .8rem; font-weight:700; }
+.gathering-theme { font:italic 1.7rem/1.2 Georgia,serif; margin:.65rem 0; }
+.gathering a { color:inherit; font-weight:700; text-underline-offset:.3em; }
+.schedule { display:grid; gap:1.25rem; min-width:0; }
+.schedule .event-card h2 { font-size:clamp(1.8rem,3vw,2.25rem); }
+.archive-heading { margin-top:3rem; }
+@media(max-width:42rem) {
+  .gathering-inner { display:block; }
+  .gathering-date { display:none; }
+}
+
