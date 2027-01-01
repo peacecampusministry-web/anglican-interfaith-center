@@ -1,6 +1,7 @@
 const events = [
   { year: 2026, month: 10, day: 14, id: 'thanksgiving', title: 'Thanksgiving Dialogue Gathering' },
   { year: 2026, month: 11, day: 12, id: 'christmas-dinner', title: 'Anglican Interfaith Christmas Dinner' },
+  { year: 2027, month: 0, day: 9, id: 'coffee', title: 'Coffee With Christians' },
   { year: 2027, month: 1, day: 6, id: 'marriage-family', title: 'Marriage & Family Across Faiths' },
   { year: 2027, month: 3, day: 3, id: 'spring-observances', title: 'World Religion Holidays: Spring Observances Forum' },
   { year: 2027, month: 4, day: 1, id: 'pentecost', title: 'International Gathering for Pentecost' }

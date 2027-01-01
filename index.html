@@ -8,6 +8,86 @@
   <link rel="stylesheet" href="./styles.css?v=16">
   <script src="./slideshow.js?v=2" defer></script>
 
+<style>.reply { margin-top:1.5rem; scroll-margin-top:2rem; }
+.reply form { margin-top:1rem; padding:clamp(1rem,3vw,2rem); border:1px solid #d6bd91; border-radius:.6rem; background:#fffdf7; color:#173d35; overflow-wrap:anywhere; }
+.reply-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; }
+.reply label { display:block; font-weight:700; }
+.reply input,.reply textarea { display:block; width:100%; border:1px solid #71867f; padding:.65rem; margin-top:.35rem; font:400 1rem/1.5 system-ui,sans-serif; background:white; color:#202b2a; border-radius:.3rem; }
+.reply [hidden],.reply [role=status]:empty { display:none; }
+.reply-actions { display:flex; flex-wrap:wrap; gap:.75rem; }
+.reply .copy { background:transparent; color:#173d35; border-color:currentColor; }
+.reply :focus-visible { outline:3px solid #b47a1c; outline-offset:3px; }
+.gathering-inner > div { min-width:0; }
+
+.reply form {border-top:4px solid #b69049;box-shadow:0 6px 20px #13291909}
+.reply h3 {margin:0 0 1rem;color:#173d35;font:normal 2rem/1.15 Georgia,serif}
+.reply button {cursor:pointer;background:#173d35;color:white;border:1px solid transparent;border-radius:.35rem;padding:.8rem 1rem;font:700 1rem/1.4 system-ui,sans-serif}
+.reply button:hover {text-decoration:underline}
+.reply .reply-fields {grid-template-columns:1fr 1.25fr .8fr;align-items:end;gap:.85rem}
+.reply label {font-size:.92rem}
+.reply form p {font-size:.95rem;color:#304a43}
+@media(max-width:900px){.reply .reply-fields{grid-template-columns:1fr}}
+</style>
+<style>
+.dinner-story {background:#fffdf7;color:#173d35;border-bottom:1px solid #d6bd91}
+.dinner-story .wrap {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1.7rem,4vw,4rem);padding-block:clamp(2.5rem,6vw,5rem)}
+.dinner-story figure {margin:0}
+.dinner-story img {width:100%;height:auto;display:block;border-radius:.6rem}
+.dinner-story figcaption {font-size:.88rem;margin-top:.7rem;color:#455653}
+.dinner-story h2 {font-size:clamp(2.4rem,4vw,3.7rem);line-height:1.03;margin:.7rem 0 1rem}
+.dinner-story .byline {font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#793645;margin:0}
+.dinner-story .report-links {display:flex;align-items:center;gap:1rem 1.5rem;flex-wrap:wrap;margin-top:1.5rem;font-weight:700}
+.dinner-story .report-links .button {margin:0;background:#173d35;color:#fffdf7}
+@media(max-width:50rem){.dinner-story .wrap{grid-template-columns:1fr}}
+</style><style>
+.coffee-notice {text-align:center;background:#163d35;color:#fff9ec;padding:.72rem 1rem}
+.coffee-notice a {color:inherit;text-decoration:none}
+.coffee-notice strong {color:#f4d79c;text-decoration:underline;text-underline-offset:.22em}
+#coffee {background:#f7ecda;color:#3d281e}
+#coffee .gathering-date {color:#69412a}
+#coffee .gathering-time {color:#704428}
+#coffee .coffee-lead {font:italic 1.6rem/1.35 Georgia,serif;margin:.8rem 0 1.4rem}
+#coffee .coffee-answer {scroll-margin-top:2rem;border-block:1px solid #bb9e77;padding:1.25rem 0;margin-top:1.5rem}
+#coffee .coffee-answer h3 {font:600 1.15rem/1.4 system-ui,sans-serif;margin:0 0 .85rem}
+#coffee .coffee-links {display:flex;gap:.75rem;flex-wrap:wrap}
+#coffee .coffee-links a {padding:.75rem 1.35rem;text-decoration:none;border-radius:.35rem;border:1px solid #173d35;color:#173d35}
+#coffee .coffee-links a:first-child {background:#173d35;color:#fffdf7}
+#coffee .coffee-links a:hover {text-decoration:underline}
+#coffee .coffee-answer p {font-size:.93rem;overflow-wrap:anywhere;margin:.85rem 0 0}
+#coffee .blessing {font:italic 1.5rem/1.3 Georgia,serif;margin:.7rem 0;color:#744020}
+#coffee .coffee-sign {margin:0}
+</style><style>
+.ny-letter {background:linear-gradient(110deg,#102e29,#204e43 53%,#173e36);padding:clamp(1.1rem,4vw,4rem) 0;color:#fff8e8;border-bottom:4px solid #c9aa71}
+.ny-inner {display:grid;grid-template-columns:30% 1fr;align-items:center;gap:4%;width:min(94%,75rem);margin:auto}
+.ny-intro {text-align:center;padding:1.4rem 0}
+.ny-intro img {display:block;width:clamp(8rem,14vw,11rem);aspect-ratio:1;object-fit:cover;object-position:55% 50%;border-radius:50%;border:4px solid #173e36;outline:1px solid #d6b77b;margin:0 auto 1.7rem}
+.ny-intro p {font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#f4d99f;font-weight:600;margin:0 0 1.1rem}
+.ny-intro h2 {font-size:clamp(2.65rem,4.65vw,4.5rem);line-height:1.05;color:#fff9e9;text-wrap:balance}
+.ny-intro h2 span {display:block;font-size:1.65em;color:#f4d99f;letter-spacing:.02em;margin-top:.15em}
+.ny-intro svg {width:70%;max-width:13rem;margin:1.3rem auto;display:block;color:#d8b77d}
+.ny-intro a {font-weight:600;text-underline-offset:.32em;color:#fff9e9}
+.ny-paper {background:#fffaf0;color:#273b34;padding:clamp(1.45rem,4vw,3.9rem);box-shadow:0 1rem 3.5rem #0b251f40;outline:1px solid #d8bd86;outline-offset:-.65rem;font:1.08rem/1.65 Georgia,serif}
+.ny-paper p {margin:0 0 1em}
+.ny-paper .ny-salute,.ny-paper .ny-name {font:italic 2.15rem/1.15 "Instrument Serif",Georgia,serif;color:#184c3d}
+.ny-paper .ny-salute {margin-bottom:.6em}
+.ny-paper .ny-blessing {font-style:italic;font-size:1.13em;color:#704023}
+.ny-paper .ny-name {display:block;margin-top:.1em}
+.ny-ps {border-top:1px solid #cdb17c;padding-top:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;font:1rem/1.5 "DM Sans",system-ui,sans-serif}
+.ny-ps strong {display:block;color:#173d35;font:1.65rem/1.25 "Instrument Serif",Georgia,serif}
+.ny-ps a {background:#173d35;color:white;padding:.8rem 1.1rem;text-decoration:none;font-weight:700;border-radius:.3rem}
+.ny-ps a:hover {background:#345c4b;text-decoration:underline}
+.ny-ps a:focus-visible {outline-color:#764727}
+@media(max-width:52rem){
+ .ny-inner {display:block}
+ .ny-intro {padding:1rem 0 1.75rem}
+ .ny-intro img {width:6.8rem;margin-bottom:1rem}
+ .ny-intro p {font-size:.7rem;margin-bottom:.7rem}
+ .ny-intro h2 span {font-size:1.2em}
+ .ny-intro svg {display:none}
+ .ny-intro a {display:inline-block;margin-top:1rem}
+ .ny-paper {font-size:1.02rem;outline-offset:-.45rem}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +101,32 @@
       <a href="#resources">Resources</a><a href="#director">Director</a><a href="./calendar.html">Calendar</a><a href="#location">Location</a><a href="#give">Give</a></nav>
     </div>
   </header>
+
   <main id="main">
+<section class="ny-letter" id="new-year-letter" aria-labelledby="ny-title">
+  <div class="ny-inner">
+    <header class="ny-intro">
+      <img src="./fr-nazir-masih.jpg" alt="Fr. Nazir Masih">
+      <p>A letter from Fr. Nazir</p>
+      <h2 id="ny-title">Happy New Year <span>2027</span></h2>
+      <svg viewBox="0 0 220 34" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 17h86m48 0h86M110 1v32m-10-21h20" stroke-width="1.4"/></svg>
+      <a href="#rsvp-coffee">January 9 &middot; RSVP for coffee &rarr;</a>
+    </header>
+    <div class="ny-paper">
+      <p class="ny-salute">Dear Friends,</p>
+      <p>I’d like to offer thanks to God for your friendship, fellowship, and thoughtful conversations as we seek to know the TRUTH—God. These discussions have also given us the opportunity to get to know one another as we belong to Him. Our conversations weren’t about winning an argument; they went deeper, exploring how we can build relationships with God and with one another.</p>
+      <p>We learned that religion is a way to know God and reminds us of our calling to live as His creation, following His love through faith, forgiveness, and patience. These actions help us remain humble and available to serve others.</p>
+      <p>Thank you for being part of the Anglican Dialogue Center and Women of Peace, and for sharing your thoughts and time. I hope to see you all as we continue growing together through our plans for 2027.</p>
+      <p class="ny-blessing">May 2027 bring a deeper connection with God, and may all our future events draw us closer to Him and to one another.</p>
+      <p>I look forward to seeing you at our next event. I’ve already sent the details individually, so please join us if you’re available.</p>
+      <p>Peace,<br><span class="ny-name">Fr. Nazir</span></p>
+      <div class="ny-ps">
+        <div><strong>P.S. Coffee with Fr. Nazir</strong><time datetime="2027-01-09T11:00:00-06:00">Saturday, January 9, 2027 &middot; 11 a.m. Central</time></div>
+        <a href="#rsvp-coffee">RSVP Yes or No &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
     <section id="photos" class="banner" aria-label="Community slideshow"><div class="banner-stage"><article class="banner-slide is-current"><img src="./WhatsApp%20Image%202026-11-13%20at%208.32.36%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h1>Anglican Interfaith Center</h1><p>A place for people of different faiths to meet, listen, and learn from one another.</p><a class="button" href="#about">About the center</a></div></article><article class="banner-slide" inert aria-hidden="true"><img src="./WhatsApp%20Image%202026-11-13%20at%208.42.29%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Neighbors at the same table</h2><p>See how shared meals make room for honest conversation.</p><a class="button" href="./iftar.html">Interfaith gatherings</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.43.48%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Faith in conversation</h2><p>Explore Anglican worship, student ministry, and interfaith dialogue.</p><a class="button" href="./anglican-faith.html">Read about Anglican faith</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.54.29%20PM%20%281%29.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Make time to listen</h2><p>Find dates and programs for gatherings at the center.</p><a class="button" href="./calendar.html">Explore events</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.54.29%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Learn from one another</h2><p>Read reports, reflections, and stories from the ministry.</p><a class="button" href="#resources">Browse resources</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.54.29%20PM%20%282%29.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Anglican Interfaith Center</h2><p>A place for people of different faiths to meet, listen, and learn from one another.</p><a class="button" href="#about">About the center</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.54.29%20PM%20%283%29.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Neighbors at the same table</h2><p>See how shared meals make room for honest conversation.</p><a class="button" href="./iftar.html">Interfaith gatherings</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.56.56%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Faith in conversation</h2><p>Explore Anglican worship, student ministry, and interfaith dialogue.</p><a class="button" href="./anglican-faith.html">Read about Anglican faith</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.56.56%20PM%20%281%29.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Make time to listen</h2><p>Find dates and programs for gatherings at the center.</p><a class="button" href="./calendar.html">Explore events</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.56.56%20PM%20%282%29.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Learn from one another</h2><p>Read reports, reflections, and stories from the ministry.</p><a class="button" href="#resources">Browse resources</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.30.52%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Anglican Interfaith Center</h2><p>A place for people of different faiths to meet, listen, and learn from one another.</p><a class="button" href="#about">About the center</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.28.42%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Neighbors at the same table</h2><p>See how shared meals make room for honest conversation.</p><a class="button" href="./iftar.html">Interfaith gatherings</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.24.14%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Faith in conversation</h2><p>Explore Anglican worship, student ministry, and interfaith dialogue.</p><a class="button" href="./anglican-faith.html">Read about Anglican faith</a></div></article><article class="banner-slide" inert aria-hidden="true"><img data-src="./WhatsApp%20Image%202026-11-13%20at%208.21.56%20PM.jpeg" alt="" decoding="async"><div class="wrap banner-copy"><h2>Make time to listen</h2><p>Find dates and programs for gatherings at the center.</p><a class="button" href="./calendar.html">Explore events</a></div></article></div>
 <div class="wrap banner-controls" hidden>
 <button type="button" data-step="-1" aria-label="Previous slide">&#8592;</button>
@@ -30,7 +135,30 @@
 <button type="button" class="banner-toggle">Pause</button>
 </div></section>
 
-    <section id="marriage-family" class="gathering" aria-labelledby="marriage-family-title">
+    <section class="gathering" id="coffee" aria-labelledby="coffee-title">
+  <div class="wrap gathering-inner">
+    <div class="gathering-date" aria-hidden="true">January<strong>09</strong>2027</div>
+    <div>
+      <p class="gathering-time"><time datetime="2027-01-09T11:00:00-06:00">Saturday, January 9, 2027 &middot; 11:00 AM Central</time></p>
+      <h2 id="coffee-title">Coffee With Christians</h2>
+      <p class="coffee-lead">Ask a question and get a clear, thoughtful answer.</p>
+      <p><strong>St. Timothy Open House<br>6819 Louetta Road, Spring, TX 77379</strong></p>
+      <a href="./calendar.html#coffee">View January calendar &rarr;</a>
+      <div class="coffee-answer" id="rsvp-coffee" tabindex="-1">
+        <h3>Please RSVP for Coffee With Christians</h3>
+        <div class="coffee-links">
+          <a href="mailto:peacecampusministry@gmail.com?subject=RSVP%20Yes%20%7C%20Coffee%20With%20Christians%20%7C%20January%209%2C%202027&amp;body=Dear%20Fr.%20Nazir%2C%0D%0A%0D%0AYes%2C%20I%20will%20attend%20Coffee%20With%20Christians%20on%20Saturday%2C%20January%209%2C%202027%20at%2011%20AM.%0D%0A%0D%0AName%3A%20">Yes, I&rsquo;ll attend</a>
+          <a href="mailto:peacecampusministry@gmail.com?subject=RSVP%20No%20%7C%20Coffee%20With%20Christians%20%7C%20January%209%2C%202027&amp;body=Dear%20Fr.%20Nazir%2C%0D%0A%0D%0ANo%2C%20I%20cannot%20attend%20Coffee%20With%20Christians%20on%20Saturday%2C%20January%209%2C%202027%20at%2011%20AM.%0D%0A%0D%0AName%3A%20">No, I can&rsquo;t attend</a>
+        </div>
+        <p>Choose Yes or No, add your name and press <strong>Send</strong> in your email app. You can also email your reply to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
+      </div>
+      <p>I look forward to seeing you!</p>
+      <p class="blessing">Happy New Year 2027!</p>
+      <p class="coffee-sign">Peace,<br><strong>Fr. Nazir</strong></p>
+    </div>
+  </div>
+</section>
+<section id="marriage-family" class="gathering" aria-labelledby="marriage-family-title">
   <div class="wrap gathering-inner">
     <div class="gathering-date" aria-hidden="true">February<strong>06</strong>2027</div>
     <div><p class="gathering-time"><time datetime="2027-02-06T11:00:00-06:00">Saturday, February 6, 2027 · 11:00 AM Central</time></p>
@@ -38,6 +166,22 @@
       <p>Which traditions do we carry into marriage? How do we share them with our children? Join neighbors of different faiths for a conversation about family life.</p>
       <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#marriage-family">View February calendar →</a>
+      <div class="reply" id="rsvp-marriage-family">
+        
+        <form aria-labelledby="marriage-family-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
+          <h3>RSVP for this event</h3>
+          <div class="reply-fields">
+            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
+          </div>
+          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
+          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
+          <p role="status"></p>
+          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
+        </form>
+        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -49,6 +193,22 @@
       <p>What makes a day sacred? Come hear how neighbors observe their spring holidays, from the foods they prepare to the prayers they share.</p>
       <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#spring-observances">View April calendar →</a>
+      <div class="reply" id="rsvp-spring-observances">
+        
+        <form aria-labelledby="spring-observances-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
+          <h3>RSVP for this event</h3>
+          <div class="reply-fields">
+            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
+          </div>
+          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
+          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
+          <p role="status"></p>
+          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
+        </form>
+        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
+      </div>
     </div>
   </div>
 </section>
@@ -58,8 +218,42 @@
     <div><p class="gathering-time"><time datetime="2027-05-01T18:00:00-05:00">Saturday, May 1, 2027 · 6:00 PM Central</time></p>
       <h2 id="pentecost-title">International Gathering for Pentecost</h2><p class="gathering-theme">Who Is My Neighbor?</p>
       <p>At Pentecost, people from many nations heard the good news in their own languages. How can we welcome a neighbor whose language or customs differ from ours?</p>
-      <p><strong>Venue to be announced</strong></p>
+      <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#pentecost">View May calendar →</a>
+      <div class="reply" id="rsvp-pentecost">
+        
+        <form aria-labelledby="pentecost-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
+          <h3>RSVP for this event</h3>
+          <div class="reply-fields">
+            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
+            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
+          </div>
+          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
+          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
+          <p role="status"></p>
+          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
+        </form>
+        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="christmas-dinner-report" class="dinner-story" aria-labelledby="dinner-heading">
+  <div class="wrap">
+    <figure>
+      <img src="./christmas-dinner-group.jpg" width="2154" height="1563" loading="lazy" decoding="async" alt="Guests of all ages gathered beneath the cross at St. Timothy’s Anglican Church">
+      <figcaption>St. Timothy’s Anglican Church &middot; Spring, Texas</figcaption>
+    </figure>
+    <div>
+      <p class="byline">Women of Peace Ministry &middot; <time datetime="2026-12-12">December 12, 2026</time></p>
+      <h2 id="dinner-heading">Annual Anglican Interfaith Christmas Dinner</h2>
+      <p>Neighbors of different faiths shared a meal at St. Timothy’s to celebrate the birth of Jesus Christ. Over dinner, guests heard the stories behind Christmas trees and greeting cards.</p>
+      <p>Fr. Nazir Masih reflected on how the love Jesus showed on the cross draws us closer to one another.</p>
+      <div class="report-links">
+        <a class="button" href="./christmas-dinner-2026.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+        <a href="./christmas-dinner-2026.pdf" download>Download PDF (11 MB)</a>
+      </div>
     </div>
   </div>
 </section>
@@ -128,7 +322,7 @@
   <div class="visit-card">
     <div class="visit-copy">
       <h2 id="location-title">Find us</h2>
-      <p>Thanksgiving Dialogue Gathering venue</p>
+      <p>Venue for all four 2027 gatherings</p>
       <address><strong>St. Timothy’s Anglican Church</strong><br>6819 Louetta Road<br>Spring, TX 77379</address>
       <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=6819+Louetta+Road%2C+Spring%2C+TX+77379">Get directions <span aria-hidden="true">&#8599;</span></a>
     </div>
@@ -154,6 +348,44 @@
   <footer class="site-footer">
     <div class="wrap">Anglican Interfaith Center</div>
   </footer>
+<script>(() => {
+  for (const form of document.querySelectorAll('.reply form')) {
+    const section = form.closest('.gathering');
+    const event = section.querySelector('h2').textContent;
+    const when = section.querySelector('time').textContent;
+    const recipient = form.querySelector('a').textContent;
+    const status = form.querySelector('[role=status]');
+    const box = form.querySelector('textarea');
+    function message() {
+      const {guest,email,count} = form.elements;
+      return [event, when, '', 'I would like to attend.', 'Name: ' + guest.value.trim(),
+        'Email: ' + email.value.trim(), 'Number attending: ' + Number(count.value)].join('\r\n');
+    }
+    form.addEventListener('input', () => {
+      status.textContent = '';
+      box.hidden = true;
+      box.value = '';
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      status.textContent = 'Press Send in your email app to finish. If a draft did not open, use Copy RSVP.';
+      location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent('RSVP | ' + event + ' | ' + when.split(' · ')[0]) + '&body=' + encodeURIComponent(message());
+    });
+    form.querySelector('.copy').addEventListener('click', async () => {
+      if (!form.reportValidity()) return;
+      try {
+        await navigator.clipboard.writeText(message());
+        status.textContent = 'Copied. Paste your RSVP into an email and send it to ' + recipient + '.';
+      } catch {
+        box.value = message();
+        box.hidden = false;
+        box.focus();
+        box.select();
+        status.textContent = 'Copy the text below and send it to ' + recipient + '.';
+      }
+    });
+  }
+})();</script>
 </body>
 </html>
 
