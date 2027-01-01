@@ -88,7 +88,17 @@
  .ny-paper {font-size:1.02rem;outline-offset:-.45rem}
 }
 </style>
-</head>
+<style>
+.reply fieldset {border:0;padding:0;display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin:0 0 1.1rem;min-width:0}
+.reply legend {font-weight:700;padding:0;margin-bottom:.35rem}
+.reply fieldset label {display:flex;gap:.5rem;align-items:center;cursor:pointer;min-height:2.6rem}
+.reply input[type=radio] {width:1.25rem;height:1.25rem;accent-color:#173d35;margin:0}
+.reply .reply-fields {grid-template-columns:repeat(2,minmax(0,1fr))}
+.reply button:disabled {opacity:.6;cursor:wait}
+.reply form [role=status] {font-weight:700;margin:1rem 0 0}
+.reply form [role=status][data-error=yes] {color:#892722}
+@media(max-width:640px){.reply .reply-fields{grid-template-columns:1fr}.reply button{width:100%}}
+</style></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
@@ -144,14 +154,27 @@
       <p class="coffee-lead">Ask a question and get a clear, thoughtful answer.</p>
       <p><strong>St. Timothy Open House<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#coffee">View January calendar &rarr;</a>
-      <div class="coffee-answer" id="rsvp-coffee" tabindex="-1">
-        <h3>Please RSVP for Coffee With Christians</h3>
-        <div class="coffee-links">
-          <a href="mailto:peacecampusministry@gmail.com?subject=RSVP%20Yes%20%7C%20Coffee%20With%20Christians%20%7C%20January%209%2C%202027&amp;body=Dear%20Fr.%20Nazir%2C%0D%0A%0D%0AYes%2C%20I%20will%20attend%20Coffee%20With%20Christians%20on%20Saturday%2C%20January%209%2C%202027%20at%2011%20AM.%0D%0A%0D%0AName%3A%20">Yes, I&rsquo;ll attend</a>
-          <a href="mailto:peacecampusministry@gmail.com?subject=RSVP%20No%20%7C%20Coffee%20With%20Christians%20%7C%20January%209%2C%202027&amp;body=Dear%20Fr.%20Nazir%2C%0D%0A%0D%0ANo%2C%20I%20cannot%20attend%20Coffee%20With%20Christians%20on%20Saturday%2C%20January%209%2C%202027%20at%2011%20AM.%0D%0A%0D%0AName%3A%20">No, I can&rsquo;t attend</a>
-        </div>
-        <p>Choose Yes or No, add your name and press <strong>Send</strong> in your email app. You can also email your reply to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
-      </div>
+      <div class="reply" id="rsvp-coffee" tabindex="-1">
+  <form method="post" aria-labelledby="coffee-title">
+    <h3>RSVP for this event</h3>
+    <input type="hidden" name="event" value="coffee">
+    <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
+    <fieldset><legend>Will you attend?</legend>
+      <label><input type="radio" name="answer" value="Yes" required> Yes, I’ll attend</label>
+      <label><input type="radio" name="answer" value="No" required> No, I can’t attend</label>
+    </fieldset>
+    <div class="reply-fields">
+      <label>Full name<input name="guest" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+      <label>Email address<input name="email" type="email" required autocomplete="email" maxlength="180" pattern=".+@.+[.].+"></label>
+      <label>Phone (optional)<input name="phone" type="tel" maxlength="32" autocomplete="tel" pattern="[0-9+ .\(\)\-]*"></label>
+      <label hidden>Party size, including you<input name="count" type="number" min="1" max="999" required value="1" disabled></label>
+    </div>
+    <p>We’ll use your details to manage this event and contact you about your RSVP.</p>
+    <button type="submit" disabled>Submit RSVP</button>
+    <p role="status" tabindex="-1"></p>
+    <noscript>Turn on JavaScript to submit this form.</noscript>
+  </form>
+</div>
       <p>I look forward to seeing you!</p>
       <p class="blessing">Happy New Year 2027!</p>
       <p class="coffee-sign">Peace,<br><strong>Fr. Nazir</strong></p>
@@ -166,22 +189,27 @@
       <p>Which traditions do we carry into marriage? How do we share them with our children? Join neighbors of different faiths for a conversation about family life.</p>
       <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#marriage-family">View February calendar →</a>
-      <div class="reply" id="rsvp-marriage-family">
-        
-        <form aria-labelledby="marriage-family-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
-          <h3>RSVP for this event</h3>
-          <div class="reply-fields">
-            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
-          </div>
-          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
-          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
-          <p role="status"></p>
-          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
-        </form>
-        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
-      </div>
+      <div class="reply" id="rsvp-marriage-family" tabindex="-1">
+  <form method="post" aria-labelledby="marriage-family-title">
+    <h3>RSVP for this event</h3>
+    <input type="hidden" name="event" value="marriage-family">
+    <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
+    <fieldset><legend>Will you attend?</legend>
+      <label><input type="radio" name="answer" value="Yes" required> Yes, I’ll attend</label>
+      <label><input type="radio" name="answer" value="No" required> No, I can’t attend</label>
+    </fieldset>
+    <div class="reply-fields">
+      <label>Full name<input name="guest" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+      <label>Email address<input name="email" type="email" required autocomplete="email" maxlength="180" pattern=".+@.+[.].+"></label>
+      <label>Phone (optional)<input name="phone" type="tel" maxlength="32" autocomplete="tel" pattern="[0-9+ .\(\)\-]*"></label>
+      <label hidden>Party size, including you<input name="count" type="number" min="1" max="999" required value="1" disabled></label>
+    </div>
+    <p>We’ll use your details to manage this event and contact you about your RSVP.</p>
+    <button type="submit" disabled>Submit RSVP</button>
+    <p role="status" tabindex="-1"></p>
+    <noscript>Turn on JavaScript to submit this form.</noscript>
+  </form>
+</div>
     </div>
   </div>
 </section>
@@ -193,22 +221,27 @@
       <p>What makes a day sacred? Come hear how neighbors observe their spring holidays, from the foods they prepare to the prayers they share.</p>
       <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#spring-observances">View April calendar →</a>
-      <div class="reply" id="rsvp-spring-observances">
-        
-        <form aria-labelledby="spring-observances-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
-          <h3>RSVP for this event</h3>
-          <div class="reply-fields">
-            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
-          </div>
-          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
-          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
-          <p role="status"></p>
-          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
-        </form>
-        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
-      </div>
+      <div class="reply" id="rsvp-spring-observances" tabindex="-1">
+  <form method="post" aria-labelledby="spring-observances-title">
+    <h3>RSVP for this event</h3>
+    <input type="hidden" name="event" value="spring-observances">
+    <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
+    <fieldset><legend>Will you attend?</legend>
+      <label><input type="radio" name="answer" value="Yes" required> Yes, I’ll attend</label>
+      <label><input type="radio" name="answer" value="No" required> No, I can’t attend</label>
+    </fieldset>
+    <div class="reply-fields">
+      <label>Full name<input name="guest" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+      <label>Email address<input name="email" type="email" required autocomplete="email" maxlength="180" pattern=".+@.+[.].+"></label>
+      <label>Phone (optional)<input name="phone" type="tel" maxlength="32" autocomplete="tel" pattern="[0-9+ .\(\)\-]*"></label>
+      <label hidden>Party size, including you<input name="count" type="number" min="1" max="999" required value="1" disabled></label>
+    </div>
+    <p>We’ll use your details to manage this event and contact you about your RSVP.</p>
+    <button type="submit" disabled>Submit RSVP</button>
+    <p role="status" tabindex="-1"></p>
+    <noscript>Turn on JavaScript to submit this form.</noscript>
+  </form>
+</div>
     </div>
   </div>
 </section>
@@ -220,22 +253,27 @@
       <p>At Pentecost, people from many nations heard the good news in their own languages. How can we welcome a neighbor whose language or customs differ from ours?</p>
       <p><strong>St. Timothy’s Church<br>6819 Louetta Road, Spring, TX 77379</strong></p>
       <a href="./calendar.html#pentecost">View May calendar →</a>
-      <div class="reply" id="rsvp-pentecost">
-        
-        <form aria-labelledby="pentecost-title" method="post" action="mailto:peacecampusministry@gmail.com" enctype="text/plain">
-          <h3>RSVP for this event</h3>
-          <div class="reply-fields">
-            <label>Full name<input name="guest" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
-            <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
-            <label>Party size (incl. you)<input name="count" type="number" min="1" step="1" value="1" required></label>
-          </div>
-          <p>Press <strong>Send</strong> in your email app to finish your RSVP. You can also copy your details and email them to <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a>.</p>
-          <div class="reply-actions"><button type="submit">RSVP by email</button><button type="button" class="copy">Copy RSVP</button></div>
-          <p role="status"></p>
-          <textarea readonly hidden rows="8" aria-label="RSVP details to copy"></textarea>
-        </form>
-        <noscript>Email <a href="mailto:peacecampusministry@gmail.com">peacecampusministry@gmail.com</a> with the event name, your name and the number attending.</noscript>
-      </div>
+      <div class="reply" id="rsvp-pentecost" tabindex="-1">
+  <form method="post" aria-labelledby="pentecost-title">
+    <h3>RSVP for this event</h3>
+    <input type="hidden" name="event" value="pentecost">
+    <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
+    <fieldset><legend>Will you attend?</legend>
+      <label><input type="radio" name="answer" value="Yes" required> Yes, I’ll attend</label>
+      <label><input type="radio" name="answer" value="No" required> No, I can’t attend</label>
+    </fieldset>
+    <div class="reply-fields">
+      <label>Full name<input name="guest" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+      <label>Email address<input name="email" type="email" required autocomplete="email" maxlength="180" pattern=".+@.+[.].+"></label>
+      <label>Phone (optional)<input name="phone" type="tel" maxlength="32" autocomplete="tel" pattern="[0-9+ .\(\)\-]*"></label>
+      <label hidden>Party size, including you<input name="count" type="number" min="1" max="999" required value="1" disabled></label>
+    </div>
+    <p>We’ll use your details to manage this event and contact you about your RSVP.</p>
+    <button type="submit" disabled>Submit RSVP</button>
+    <p role="status" tabindex="-1"></p>
+    <noscript>Turn on JavaScript to submit this form.</noscript>
+  </form>
+</div>
     </div>
   </div>
 </section>
@@ -348,44 +386,53 @@
   <footer class="site-footer">
     <div class="wrap">Anglican Interfaith Center</div>
   </footer>
-<script>(() => {
-  for (const form of document.querySelectorAll('.reply form')) {
-    const section = form.closest('.gathering');
-    const event = section.querySelector('h2').textContent;
-    const when = section.querySelector('time').textContent;
-    const recipient = form.querySelector('a').textContent;
-    const status = form.querySelector('[role=status]');
-    const box = form.querySelector('textarea');
-    function message() {
-      const {guest,email,count} = form.elements;
-      return [event, when, '', 'I would like to attend.', 'Name: ' + guest.value.trim(),
-        'Email: ' + email.value.trim(), 'Number attending: ' + Number(count.value)].join('\r\n');
-    }
-    form.addEventListener('input', () => {
-      status.textContent = '';
-      box.hidden = true;
-      box.value = '';
-    });
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      status.textContent = 'Press Send in your email app to finish. If a draft did not open, use Copy RSVP.';
-      location.href = 'mailto:' + recipient + '?subject=' + encodeURIComponent('RSVP | ' + event + ' | ' + when.split(' · ')[0]) + '&body=' + encodeURIComponent(message());
-    });
-    form.querySelector('.copy').addEventListener('click', async () => {
-      if (!form.reportValidity()) return;
-      try {
-        await navigator.clipboard.writeText(message());
-        status.textContent = 'Copied. Paste your RSVP into an email and send it to ' + recipient + '.';
-      } catch {
-        box.value = message();
-        box.hidden = false;
-        box.focus();
-        box.select();
-        status.textContent = 'Copy the text below and send it to ' + recipient + '.';
-      }
-    });
-  }
-})();</script>
+<script>
+(() => {
+ const endpoint='https://script.google.com/macros/s/AKfycbyVlg_nvFj45cOXUHXVf0CFq1vgAYsr6q4u1pbwjkkI13kxHJYE-bZZ0tS1rvSxhp0W/exec';
+ for(const form of document.querySelectorAll('.reply form')){
+  const button=form.querySelector('button'),status=form.querySelector('[role=status]');
+  const {answer,count}=form.elements;
+  const update=()=>{
+   count.disabled=answer.value!=='Yes';
+   count.parentElement.hidden=count.disabled;
+  };
+  update();
+  form.addEventListener('change',update);
+  let reference='';
+  form.addEventListener('input',()=>{reference='';status.textContent='';});
+  form.addEventListener('submit',async e=>{
+   e.preventDefault();
+   if(button.disabled)return;
+   const body=new URLSearchParams(new FormData(form));
+   if(!reference)reference=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+   body.set('reference',reference);
+   button.disabled=true;
+   const fields=Array.from(form.querySelectorAll('input')).filter(i=>!i.disabled);
+   fields.forEach(i=>i.disabled=true);
+   status.dataset.error='no';
+   status.textContent='Saving your RSVP…';
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),35000);
+   try {
+    const response=await fetch(endpoint,{method:'POST',body,credentials:'omit',signal:ctrl.signal});
+    const data=await response.json();
+    if(!response.ok||!data.ok||data.id!==reference)throw Error('Unconfirmed');
+    const title=form.closest('.gathering').querySelector('h2').textContent;
+    status.textContent='Thank you! Your RSVP for '+title+' has been recorded. '+(body.get('answer')==='Yes'?'Party size: '+body.get('count')+'. We look forward to seeing you!':'We’ll miss you this time.');
+    form.reset();
+    button.hidden=true;
+    for(const el of form.querySelectorAll('fieldset,.reply-fields,p:not([role])'))el.hidden=true;
+   }catch{
+    fields.forEach(i=>i.disabled=false);
+    button.disabled=false;
+    status.dataset.error='yes';
+    status.textContent='We couldn’t confirm your RSVP. Please retry with the same details or contact peacecampusministry@gmail.com.';
+   }finally{clearTimeout(timer);status.focus();}
+  });
+  if(endpoint.startsWith('https://script.google.com/macros/s/'))button.disabled=false;
+  else status.textContent='Online registration is not yet open. Please contact peacecampusministry@gmail.com.';
+ }
+})();
+</script>
 </body>
 </html>
 
