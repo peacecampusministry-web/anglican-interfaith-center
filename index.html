@@ -98,6 +98,12 @@
 .reply form [role=status] {font-weight:700;margin:1rem 0 0}
 .reply form [role=status][data-error=yes] {color:#892722}
 @media(max-width:640px){.reply .reply-fields{grid-template-columns:1fr}.reply button{width:100%}}
+</style><style>
+.reply .tally {display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.35rem;padding:1rem 0;margin:0 0 1.25rem;border-block:1px solid #ded2b9;color:#23493d;font-size:.96rem;font-weight:600}
+.tally span {display:inline-flex;align-items:center;gap:.55rem}
+.tally strong {font:normal 2.25rem/1 Georgia,serif;color:#73471d;font-variant-numeric:tabular-nums}
+.tally span+span {border-left:1px solid #ded2b9;padding-left:1.35rem}
+@media(max-width:540px){.reply .tally{gap:.6rem 1rem}.tally span+span{padding:0;border:0}.tally strong{font-size:1.7rem}}
 </style></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -157,6 +163,7 @@
       <div class="reply" id="rsvp-coffee" tabindex="-1">
   <form method="post" aria-labelledby="coffee-title">
     <h3>RSVP for this event</h3>
+    <div class="tally" aria-live="polite" aria-atomic="true">Checking registrations…</div>
     <input type="hidden" name="event" value="coffee">
     <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
     <fieldset><legend>Will you attend?</legend>
@@ -192,6 +199,7 @@
       <div class="reply" id="rsvp-marriage-family" tabindex="-1">
   <form method="post" aria-labelledby="marriage-family-title">
     <h3>RSVP for this event</h3>
+    <div class="tally" aria-live="polite" aria-atomic="true">Checking registrations…</div>
     <input type="hidden" name="event" value="marriage-family">
     <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
     <fieldset><legend>Will you attend?</legend>
@@ -224,6 +232,7 @@
       <div class="reply" id="rsvp-spring-observances" tabindex="-1">
   <form method="post" aria-labelledby="spring-observances-title">
     <h3>RSVP for this event</h3>
+    <div class="tally" aria-live="polite" aria-atomic="true">Checking registrations…</div>
     <input type="hidden" name="event" value="spring-observances">
     <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
     <fieldset><legend>Will you attend?</legend>
@@ -256,6 +265,7 @@
       <div class="reply" id="rsvp-pentecost" tabindex="-1">
   <form method="post" aria-labelledby="pentecost-title">
     <h3>RSVP for this event</h3>
+    <div class="tally" aria-live="polite" aria-atomic="true">Checking registrations…</div>
     <input type="hidden" name="event" value="pentecost">
     <label hidden>Leave blank<input name="website" autocomplete="off" tabindex="-1"></label>
     <fieldset><legend>Will you attend?</legend>
@@ -389,6 +399,37 @@
 <script>
 (() => {
  const endpoint='https://script.google.com/macros/s/AKfycbyVlg_nvFj45cOXUHXVf0CFq1vgAYsr6q4u1pbwjkkI13kxHJYE-bZZ0tS1rvSxhp0W/exec';
+ let latest=0;
+ async function refreshCounts(){
+  const ticket=++latest;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  let totals;
+  try {
+   const res=await fetch(endpoint+'?counts='+Date.now(),{credentials:'omit',cache:'no-store',signal:controller.signal});
+   if(res.ok) totals=(await res.json()).totals;
+  }catch{}finally{clearTimeout(timeout);}
+  if(ticket!==latest)return;
+  for(const panel of document.querySelectorAll('.reply .tally')){
+   const key=panel.closest('.gathering').id;
+   const t=totals?.[key];
+   if(!t || ![t.guests,t.registrations].every(n=>Number.isSafeInteger(n)&&n>=0)){
+    panel.textContent='Registration totals temporarily unavailable';
+    continue;
+   }
+   const items=[[t.guests,t.guests===1?'person attending':'people attending'],[t.registrations,t.registrations===1?'registration':'registrations']];
+   const parts=items.map(([count,label])=>{
+    const part=document.createElement('span'),value=document.createElement('strong');
+    value.textContent=count.toLocaleString('en-US');
+    part.append(value,' '+label);
+    return part;
+   });
+   if(panel.textContent!==parts.map(p=>p.textContent).join(' '))panel.replaceChildren(parts[0],' ',parts[1]);
+  }
+ }
+ refreshCounts();
+ setInterval(()=>{if(!document.hidden)refreshCounts();},60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshCounts();});
  for(const form of document.querySelectorAll('.reply form')){
   const button=form.querySelector('button'),status=form.querySelector('[role=status]');
   const {answer,count}=form.elements;
@@ -418,6 +459,7 @@
     if(!response.ok||!data.ok||data.id!==reference)throw Error('Unconfirmed');
     const title=form.closest('.gathering').querySelector('h2').textContent;
     status.textContent='Thank you! Your RSVP for '+title+' has been recorded. '+(body.get('answer')==='Yes'?'Party size: '+body.get('count')+'. We look forward to seeing you!':'We’ll miss you this time.');
+    refreshCounts();
     form.reset();
     button.hidden=true;
     for(const el of form.querySelectorAll('fieldset,.reply-fields,p:not([role])'))el.hidden=true;
